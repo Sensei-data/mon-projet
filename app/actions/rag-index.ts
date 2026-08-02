@@ -12,6 +12,9 @@ export async function indexerDocument(contenu: string) {
     model: "voyage-3",
   });
 
+  if (!resultat.data || resultat.data.length === 0) {
+  throw new Error("Aucun embedding retourné par Voyage AI");
+  }
   const embedding = resultat.data[0].embedding;
 
   await pool.query(
