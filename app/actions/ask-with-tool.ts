@@ -40,7 +40,8 @@ export async function demanderAvecOutil(question: string) {
     return reponse.content;
   }
 
-    const resultat = await obtenirMeteo(demandeOutil.input.ville);
+    const input = demandeOutil.input as { ville: string };
+    const resultat = await obtenirMeteo(input.ville);
 
   const reponseFinale = await client.messages.create({
     model: "claude-sonnet-4-6",
